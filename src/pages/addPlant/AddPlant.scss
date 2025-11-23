@@ -1,0 +1,430 @@
+.add-plant-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0fff4 0%, #e6fffa 100%);
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.add-plant-header {
+  margin-bottom: 2rem;
+
+  .back-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    border: 2px solid #e2e8f0;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.75rem;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+
+    &:hover {
+      background: #f0fff4;
+      border-color: #48bb78;
+      color: #48bb78;
+      transform: translateX(-4px);
+    }
+  }
+}
+
+.add-plant-card {
+  background: white;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(72, 187, 120, 0.15);
+  overflow: hidden;
+
+  .card-header {
+    padding: 2rem;
+    background: linear-gradient(135deg, #f0fff4, #e6fffa);
+    border-bottom: 1px solid rgba(72, 187, 120, 0.15);
+    text-align: center;
+
+    .header-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(135deg, #48bb78, #38a169);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 8px 24px rgba(72, 187, 120, 0.3);
+
+      svg {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #2d3748;
+      margin: 0 0 0.5rem 0;
+      background: linear-gradient(135deg, #48bb78, #38a169);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p {
+      color: #718096;
+      font-size: 1rem;
+      margin: 0;
+    }
+  }
+}
+
+.add-plant-form {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #2d3748;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    svg {
+      color: #48bb78;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.photo-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+
+  .upload-area {
+    border: 2px dashed #e2e8f0;
+    border-radius: 0.875rem;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #f7fafc, #edf2f7);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    width: 100%;
+
+    &:hover {
+      border-color: #48bb78;
+      background: linear-gradient(135deg, #f0fff4, #e6fffa);
+    }
+
+    .upload-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+
+      svg {
+        color: #48bb78;
+        flex-shrink: 0;
+      }
+
+      .upload-text {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #2d3748;
+        text-align: center;
+      }
+
+      .upload-hint {
+        font-size: 0.875rem;
+        color: #718096;
+        text-align: center;
+      }
+    }
+  }
+
+  .photo-preview {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    border-radius: 0.875rem;
+    overflow: hidden;
+    border: 2px solid #48bb78;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-photo {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(229, 62, 62, 0.9);
+      color: white;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #c53030;
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  .file-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, #f0fff4, #e6fffa);
+    border-radius: 0.5rem;
+    color: #2d3748;
+    font-weight: 600;
+    width: 100%;
+
+    svg {
+      color: #48bb78;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  color: #2d3748;
+  background: #f7fafc;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    border-color: #48bb78;
+    box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.1);
+    background: white;
+  }
+
+  &::placeholder {
+    color: #a0aec0;
+  }
+
+  &.error {
+    border-color: #fc8181;
+    background: #fff5f5;
+  }
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2348bb78' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 3rem;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #c53030;
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
+  width: 100%;
+
+  button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    min-width: 0;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+  }
+
+  .cancel-button {
+    background: white;
+    color: #4a5568;
+    border: 2px solid #e2e8f0;
+
+    &:hover:not(:disabled) {
+      background: #f7fafc;
+      border-color: #cbd5e1;
+    }
+  }
+
+  .save-button {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    color: white;
+    box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(72, 187, 120, 0.4);
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .add-plant-container {
+    padding: 1rem;
+  }
+
+  .add-plant-card .card-header {
+    padding: 1.5rem;
+
+    .header-icon {
+      width: 64px;
+      height: 64px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+    }
+  }
+
+  .add-plant-form {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .care-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .photo-upload .photo-preview {
+    height: 250px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .add-plant-container {
+    padding: 0.75rem;
+  }
+
+  .add-plant-card {
+    border-radius: 1rem;
+  }
+
+  .add-plant-card .card-header {
+    padding: 1rem;
+  }
+
+  .add-plant-form {
+    padding: 1rem;
+    gap: 1.25rem;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    padding: 0.875rem 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .photo-upload .upload-area {
+    padding: 2rem 1rem;
+  }
+}

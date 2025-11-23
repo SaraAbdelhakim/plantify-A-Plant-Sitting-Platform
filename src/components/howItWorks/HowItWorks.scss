@@ -1,0 +1,299 @@
+.how-it-works {
+  padding: 6rem 2rem;
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+
+  .how-it-works-header {
+    text-align: center;
+    margin-bottom: 4rem;
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      background: linear-gradient(135deg, #f0fff4, #e6fffa);
+      border: 1px solid rgba(72, 187, 120, 0.2);
+      border-radius: 2rem;
+      color: #38a169;
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: #2d3748;
+      margin: 0 0 1rem 0;
+      background: linear-gradient(135deg, #48bb78, #38a169);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p {
+      font-size: 1.25rem;
+      color: #718096;
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+
+  .steps-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+
+    .step-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(72, 187, 120, 0.1);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 40px rgba(72, 187, 120, 0.15);
+      }
+
+      &.reverse {
+        .step-image {
+          order: 2;
+        }
+
+        .step-content {
+          order: 1;
+        }
+      }
+
+      .step-image {
+        position: relative;
+        height: 400px;
+        overflow: hidden;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.5s ease;
+        }
+
+        .image-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(
+            135deg,
+            rgba(72, 187, 120, 0.8),
+            rgba(56, 161, 105, 0.8)
+          );
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+
+          .step-number {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #48bb78;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+          }
+        }
+
+        &:hover {
+          img {
+            transform: scale(1.1);
+          }
+
+          .image-overlay {
+            opacity: 1;
+          }
+        }
+      }
+
+      .step-content {
+        padding: 3rem;
+
+        .step-icon {
+          width: 72px;
+          height: 72px;
+          background: linear-gradient(135deg, #f0fff4, #e6fffa);
+          border-radius: 1rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #48bb78;
+          margin-bottom: 1.5rem;
+          border: 2px solid rgba(72, 187, 120, 0.2);
+        }
+
+        h3 {
+          font-size: 2rem;
+          font-weight: 700;
+          color: #2d3748;
+          margin: 0 0 1rem 0;
+        }
+
+        p {
+          font-size: 1.125rem;
+          color: #718096;
+          line-height: 1.8;
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  .how-it-works-cta {
+    text-align: center;
+    margin-top: 5rem;
+    padding: 3rem 2rem;
+    background: white;
+    border-radius: 1.5rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(72, 187, 120, 0.1);
+
+    p {
+      font-size: 1.5rem;
+      color: #2d3748;
+      font-weight: 600;
+      margin: 0 0 1.5rem 0;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem 3rem;
+      background: linear-gradient(135deg, #48bb78, #38a169);
+      color: white;
+      text-decoration: none;
+      border-radius: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(72, 187, 120, 0.4);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 1024px) {
+  .how-it-works {
+    .steps-container {
+      .step-card {
+        grid-template-columns: 1fr;
+        gap: 0;
+
+        &.reverse {
+          .step-image,
+          .step-content {
+            order: initial;
+          }
+        }
+
+        .step-image {
+          height: 300px;
+        }
+
+        .step-content {
+          padding: 2rem;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .how-it-works {
+    padding: 4rem 1.5rem;
+
+    .how-it-works-header {
+      margin-bottom: 3rem;
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      p {
+        font-size: 1.125rem;
+      }
+    }
+
+    .steps-container {
+      gap: 2rem;
+
+      .step-card {
+        .step-image {
+          height: 250px;
+        }
+
+        .step-content {
+          padding: 1.5rem;
+
+          .step-icon {
+            width: 60px;
+            height: 60px;
+
+            svg {
+              width: 24px;
+              height: 24px;
+            }
+          }
+
+          h3 {
+            font-size: 1.5rem;
+          }
+
+          p {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+
+    .how-it-works-cta {
+      margin-top: 3rem;
+      padding: 2rem 1.5rem;
+
+      p {
+        font-size: 1.25rem;
+      }
+
+      .cta-button {
+        padding: 1rem 2rem;
+        font-size: 1.125rem;
+        width: 100%;
+      }
+    }
+  }
+}
